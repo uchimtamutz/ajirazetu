@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Ajira</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: #075e54;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .job-listings {
+            padding: 20px;
+        }
+        
+        .job-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .job-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .job-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .job-content {
+            flex: 1;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #075e54;
+        }
+        
+        .job-preview {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .sms-count {
+            background-color: #25d366;
+            color: white;
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: absolute;
+            right: 15px;
+            top: 15px;
+        }
+        
+        .contacts {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #128c7e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-number {
+            font-weight: 600;
+            color: #075e54;
+        }
+        
+        .contact-message {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        footer {
+            background-color: #075e54;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .footer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .footer-icon {
+            font-size: 1.5rem;
+        }
+        
+        .footer-label {
+            font-size: 0.8rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalAppear 0.3s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            background-color: #075e54;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        
+        .close-modal:hover {
+            opacity: 0.8;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #075e54;
+            margin-bottom: 10px;
+        }
+        
+        .modal-job-description {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #25d366;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #128c7e;
+        }
+        
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+        
+        /* Payment Form Styles */
+        .payment-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #075e54;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #25d366;
+        }
+        
+        .payment-info {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f8f0;
+            border-radius: 10px;
+            border: 1px solid #25d366;
+        }
+        
+        .payment-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #075e54;
+            margin: 10px 0;
+        }
+        
+        .payment-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #25d366;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .payment-details {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        /* Improved Image Styles */
+        .payment-image-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .payment-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .payment-image-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            margin: 15px 0;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-image-placeholder i {
+            font-size: 3rem;
+            color: #128c7e;
+            margin-bottom: 10px;
+        }
+        
+        .payment-image-placeholder p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .job-item {
+                padding: 12px 10px;
+            }
+            
+            .job-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+            
+            .payment-image-placeholder {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .payment-image-placeholder i {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <div>
+                <h1>WhatsApp Job Listings</h1>
+                <div class="subtitle">Find legitimate job opportunities in Tanzania</div>
+            </div>
+        </header>
+        
+        <div class="job-listings">
+            <div class="job-item" onclick="showModal('Ajira za Uhakika Kila Siku')">
+                <div class="job-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">Ajira za Uhakika Kila Siku</div>
+                    <div class="job-preview">Kaka Must: NASHUKURU NIMEPATA AJIRA...</div>
+                </div>
+                <div class="sms-count">240+</div>
+            </div>
+            
+            <div class="job-item" onclick="showModal('Ajira Uhakika Tanzania')">
+                <div class="job-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">Ajira Uhakika Tanzania</div>
+                    <div class="job-preview">JAMES: NAOMBA UMUUNGE NA NDUGU YANGU...</div>
+                </div>
+                <div class="sms-count">180+</div>
+            </div>
+            
+            <div class="job-item" onclick="showModal('AJIRA ZA KWELI %100')">
+                <div class="job-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">AJIRA ZA KWELI %100</div>
+                    <div class="job-preview">Winnie: Leo Nimepata Asante...</div>
+                </div>
+                <div class="sms-count">320+</div>
+            </div>
+            
+            <div class="job-item" onclick="showModal('FURSA ZA UHAKIKA')">
+                <div class="job-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">FURSA ZA UHAKIKA</div>
+                    <div class="job-preview">Maria: Nimeshajaza fomu nimekabidhi...</div>
+                </div>
+                <div class="sms-count">1500+</div>
+            </div>
+            
+            <div class="job-item" onclick="showModal('Ajira Halali Tanzania')">
+                <div class="job-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">Ajira Halali Tanzania</div>
+                    <div class="job-preview">Amon: Leo Ndo nimeanza kazi...</div>
+                </div>
+                <div class="sms-count">270+</div>
+            </div>
+            
+            <div class="job-item" onclick="showModal('AJIRA MPYA NA UHAKIKA')">
+                <div class="job-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">AJIRA MPYA NA UHAKIKA</div>
+                    <div class="job-preview">Phile: Asante sana Nimepata leo...</div>
+                </div>
+                <div class="sms-count">210+</div>
+            </div>
+            
+            <div class="job-item" onclick="showModal('AJIRA MPYA TANZANIA')">
+                <div class="job-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="job-content">
+                    <div class="job-title">AJIRA MPYA TANZANIA</div>
+                    <div class="job-preview">Salome: Nimepata kazi sheli nashukuru sana...</div>
+                </div>
+                <div class="sms-count">190+</div>
+            </div>
+        </div>
+        
+        
+        
+        <footer>
+            <div class="footer-item">
+                <div class="footer-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div class="footer-label">Chats</div>
+            </div>
+            
+            <div class="footer-item">
+                <div class="footer-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="footer-label">Updates</div>
+            </div>
+            
+            <div class="footer-item">
+                <div class="footer-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="footer-label">Communities</div>
+            </div>
+            
+            <div class="footer-item">
+                <div class="footer-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="footer-label">Calls</div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Job Details Modal -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Job Details</div>
+                <button class="close-modal" onclick="closeModal()" style="display:none;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-job-title" id="modalJobTitle">Job Title</div>
+                <div class="modal-job-description">
+                
+                    <div class="payment-info">
+                        <p style="font-size:18px; color:rgb(13, 4, 61); font-weight:700;">
+                            TAFADHALI KAMILISHA MALIPO ILI KUJIUNGA NA GROUP LA AJIRA.
+                        </p>
+                        <div class="payment-amount">GHARAMA NI TSH 5000/=</div>
+                        <p class="payment-note">Kamilisha malipo yako ili uweze kujiunga na group la ajira</p>
+                    </div>
+                    
+                    <div class="payment-form">
+                        <div class="form-group">
+                            <div class="payment-image-container">
+                                <img src="image/malipo.png" alt="Malipo" class="payment-image" onerror="this.style.display='none'; document.getElementById('malipoPlaceholder').style.display='flex';">
+                                <div class="payment-image-placeholder" id="malipoPlaceholder" style="display:none;">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <p>malipo.png</p>
+                                </div>
+                            </div>
+                    
+                            <label class="form-label">Ingiza namba yako kukamilisha malipo</label>
+                            <input type="text" class="form-input" id="phoneNumber" placeholder="Mf: 0712345678" maxlength="10">
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" onclick="processPayment()">
+                                <i class="fas fa-money-bill-wave"></i> Kamilisha Malipo
+                            </button>
+                            <button class="btn btn-secondary" onclick="closeModal()" style="display:none;">
+                                <i class="fas fa-times"></i> Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payment Processing Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Malipo Yanachakatwa</div>
+                <button class="close-modal" onclick="closePaymentModal()" style="display:none;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-details">
+                    <p>Namba yako:</p>
+                    <p id="userPhoneNumber" style="font-size: 1.2rem; font-weight: 700; color: #075e54; margin: 10px 0;"></p>
+                    
+                    <div class="spinner"></div>
+                    <p style="font-size:18px; color:rgb(13, 4, 61); font-weight:700; margin-top: 20px;">
+                        LIPIA KWA NAMBA YAKO AU KWA WAKALA.
+                    </p>
+                    
+                    <p style="font-size:18px; color:rgb(13, 4, 61); font-weight:700; margin-top: 20px;">
+                        TUMA PESA KWENDA.
+                    </p>
+                    
+                    
+                    <div class="payment-image-container">
+                        <img src="image/voda.png" alt="Vodacom" class="payment-image" style="width:50px; height:auto;" onerror="this.style.display='none'; document.getElementById('vodaPlaceholder').style.display='flex';">
+                        <div class="payment-image-placeholder" id="vodaPlaceholder" style="display:none;">
+                            <i class="fas fa-mobile-alt"></i>
+                            <p>voda.png</p>
+                        </div>
+                    </div>
+                    
+                    <p style="font-size:22px; color:rgb(18, 2, 53); font-weight:700;">
+                        NAMBA: 0752489782 (VODACOM)
+                    </p>
+                    <p style="font-size:22px; color:rgb(9, 16, 78); font-weight:700;">
+                        JINA: VUMILIA ISSA IBURAHIM
+                    </p>
+                    
+                    <p style="font-size:18px; color:#075e54; font-weight:600; margin-top: 20px;">
+                        Tunasubiri kukamilisha muamala...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showModal(jobTitle) {
+            document.getElementById('modalJobTitle').textContent = jobTitle;
+            document.getElementById('jobModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            // This function is disabled - modals cannot be closed
+            // document.getElementById('jobModal').style.display = 'none';
+        }
+        
+        function closePaymentModal() {
+            // This function is disabled - modals cannot be closed
+            // document.getElementById('paymentModal').style.display = 'none';
+        }
+        
+        function processPayment() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            
+            // Basic validation
+            if (!phoneNumber || phoneNumber.length < 10) {
+                alert('Tafadhali ingiza namba sahihi ya simu (angalau tarakimu 10)');
+                return;
+            }
+            
+            // Show payment processing modal
+            document.getElementById('userPhoneNumber').textContent = phoneNumber;
+            document.getElementById('jobModal').style.display = 'none';
+            document.getElementById('paymentModal').style.display = 'flex';
+            
+            // In a real implementation, you would process the payment here
+            // For demo purposes, we'll just show the payment modal
+        }
+        
+        // Disable closing modals by clicking outside
+        window.onclick = function(event) {
+            // This functionality is disabled - modals cannot be closed
+            /*
+            const jobModal = document.getElementById('jobModal');
+            const paymentModal = document.getElementById('paymentModal');
+            
+            if (event.target === jobModal) {
+                closeModal();
+            }
+            
+            if (event.target === paymentModal) {
+                closePaymentModal();
+            }
+            */
+        }
+    </script>
+
+    <script>
+        // Show modal automatically after 5 seconds
+        setTimeout(function() {
+            showModal('Ajira za Uhakika Kila Siku');
+        }, 5000);
+
+        function showModal(jobTitle) {
+            document.getElementById('modalJobTitle').textContent = jobTitle;
+            document.getElementById('jobModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            // This function is disabled - modals cannot be closed
+            // document.getElementById('jobModal').style.display = 'none';
+        }
+        
+        function closePaymentModal() {
+            // This function is disabled - modals cannot be closed
+            // document.getElementById('paymentModal').style.display = 'none';
+        }
+        
+        function processPayment() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            
+            // Basic validation
+            if (!phoneNumber || phoneNumber.length < 10) {
+                alert('Tafadhali ingiza namba sahihi ya simu (angalau tarakimu 10)');
+                return;
+            }
+            
+            // Show payment processing modal
+            document.getElementById('userPhoneNumber').textContent = phoneNumber;
+            document.getElementById('jobModal').style.display = 'none';
+            document.getElementById('paymentModal').style.display = 'flex';
+            
+            // In a real implementation, you would process the payment here
+            // For demo purposes, we'll just show the payment modal
+        }
+        
+        // Disable closing modals by clicking outside
+        window.onclick = function(event) {
+            // This functionality is disabled - modals cannot be closed
+            /*
+            const jobModal = document.getElementById('jobModal');
+            const paymentModal = document.getElementById('paymentModal');
+            
+            if (event.target === jobModal) {
+                closeModal();
+            }
+            
+            if (event.target === paymentModal) {
+                closePaymentModal();
+            }
+            */
+        }
+    </script>
+</body>
+</html>
